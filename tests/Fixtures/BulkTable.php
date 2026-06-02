@@ -388,6 +388,18 @@ final class BulkTable implements Table
 	}
 
 
+	public function insertOrIgnore(Uuid $id, int $value, bool|DefaultValue $flagged = DefaultValue): void
+	{
+		$modifications = BulkModifications::new();
+		$modifications->id = $id;
+		$modifications->value = $value;
+		if (!$flagged instanceof DefaultValue) {
+			$modifications->flagged = $flagged;
+		}
+		$this->tableManager->insertOrIgnore($this, $modifications);
+	}
+
+
 	public function delete(BulkRow|BulkPrimaryKey $rowOrKey): void
 	{
 		$primaryKey = $rowOrKey instanceof BulkPrimaryKey ? $rowOrKey : BulkPrimaryKey::fromRow($rowOrKey);

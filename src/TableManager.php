@@ -120,6 +120,13 @@ interface TableManager
 	/**
 	 * @template TableType of Table
 	 * @param TableType $table
+	 * @param Modifications<TableType> $changes
+	 */
+	public function insertOrIgnore(Table $table, Modifications $changes): void;
+
+	/**
+	 * @template TableType of Table
+	 * @param TableType $table
 	 * @param PrimaryKey<TableType> $primaryKey
 	 */
 	public function delete(Table $table, PrimaryKey $primaryKey): void;

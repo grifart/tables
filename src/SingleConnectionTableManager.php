@@ -406,6 +406,27 @@ final class SingleConnectionTableManager implements TableManager
 	/**
 	 * @template TableType of Table
 	 * @param TableType $table
+	 * @param Modifications<TableType> $changes
+	 */
+	public function insertOrIgnore(Table $table, Modifications $changes): void
+	{
+		\assert($changes->primaryKey === NULL);
+
+		$primaryKey = $table::getPrimaryKeyClass();
+
+		$this->connection->query(
+			'INSERT INTO %n.%n', $table::getSchema(), $table::getTableName(),
+			$this->mapModifications($table, $changes),
+			'ON CONFLICT (%n) DO NOTHING', $primaryKey::getColumnNames(),
+		);
+
+		$affectedRows = $this->connection->getAffectedRows();
+		\assert($affectedRows <= 1);
+	}
+
+	/**
+	 * @template TableType of Table
+	 * @param TableType $table
 	 * @param PrimaryKey<TableType> $primaryKey
 	 */
 	public function delete(Table $table, PrimaryKey $primaryKey): void

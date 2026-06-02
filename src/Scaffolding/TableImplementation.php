@@ -293,6 +293,10 @@ final class TableImplementation implements Capability
 			->setReturnType($this->rowClass)
 			->addBody('$modifications = ?::new();', [new Code\Literal($namespace->simplifyName($this->modificationClass))]);
 
+		$insertOrIgnoreMethod = $classType->addMethod('insertOrIgnore')
+			->setReturnType('void')
+			->addBody('$modifications = ?::new();', [new Code\Literal($namespace->simplifyName($this->modificationClass))]);
+
 		$classType->addMethod('delete')
 			->setReturnType('void')
 			->setParameters([
@@ -328,10 +332,10 @@ final class TableImplementation implements Capability
 		$columns = $this->columnMetadata;
 		usort($columns, fn (ColumnMetadata $a, ColumnMetadata $b) => $a->hasDefaultValue() <=> $b->hasDefaultValue());
 
-		$methods = [$insertMethod, $insertAndGetMethod, $updateMethod, $updateAndGetMethod, $updateByMethod, $upsertMethod, $upsertAndGetMethod, $newMethod, $editMethod];
+		$methods = [$insertMethod, $insertAndGetMethod, $updateMethod, $updateAndGetMethod, $updateByMethod, $upsertMethod, $upsertAndGetMethod, $insertOrIgnoreMethod, $newMethod, $editMethod];
 		foreach ($methods as $method) {
+			$isEditMethod = in_array($method, [$updateMethod, $updateAndGetMethod, $updateByMethod, $editMethod], true);
 			foreach ($columns as $columnMetadata) {
-				$isEditMethod = in_array($method, [$updateMethod, $updateAndGetMethod, $updateByMethod, $editMethod], true);
 				$hasDefaultValue = $columnMetadata->hasDefaultValue();
 
 				$isGenerated = $columnMetadata->isGenerated();
@@ -437,6 +441,9 @@ final class TableImplementation implements Capability
 			->addBody('$row = $this->tableManager->upsertAndGet($this, $modifications);')
 			->addBody('\assert($row instanceof ?);', [new Code\Literal($namespace->simplifyName($this->rowClass))])
 			->addBody('return $row;');
+
+		$insertOrIgnoreMethod
+			->addBody('$this->tableManager->insertOrIgnore($this, $modifications);');
 
 		$namespace->addUse(TableManager::class);
 		$namespace->addUse(TypeResolver::class);

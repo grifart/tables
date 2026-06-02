@@ -388,6 +388,18 @@ final class TestsTable implements Table
 	}
 
 
+	public function insertOrIgnore(Uuid $id, int $score, string|DefaultValue|null $details = DefaultValue): void
+	{
+		$modifications = TestModifications::new();
+		$modifications->id = $id;
+		$modifications->score = $score;
+		if (!$details instanceof DefaultValue) {
+			$modifications->details = $details;
+		}
+		$this->tableManager->insertOrIgnore($this, $modifications);
+	}
+
+
 	public function delete(TestRow|TestPrimaryKey $rowOrKey): void
 	{
 		$primaryKey = $rowOrKey instanceof TestPrimaryKey ? $rowOrKey : TestPrimaryKey::fromRow($rowOrKey);

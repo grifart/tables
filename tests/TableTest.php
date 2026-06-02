@@ -181,3 +181,16 @@ Assert::same('test', $row->details);
 
 $row = $table->updateAndGet(TestPrimaryKey::from($newId), details: DefaultValue);
 Assert::same(null, $row->details);
+
+// insertOrIgnore
+
+$table->insertOrIgnore($newId, 5);
+
+$row = $table->get(TestPrimaryKey::from($newId));
+Assert::same(-999_999, $row->score);
+
+$newerId = new Uuid('cc2b640c-9d6a-4642-85f6-a0b17a390f42');
+$table->insertOrIgnore($newerId, 5);
+
+$row = $table->get(TestPrimaryKey::from($newerId));
+Assert::same(5, $row->score);
