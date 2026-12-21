@@ -13,7 +13,7 @@ use Grifart\Tables\Modifications;
 use Nette\PhpGenerator\Literal;
 use Nette\PhpGenerator\Parameter;
 use Nette\PhpGenerator\PromotedParameter;
-use Nette\PhpGenerator\PropertyHookType;
+use Nette\PhpGenerator\PropertyAccessMode;
 use function Grifart\ClassScaffolder\Definition\Types\resolve;
 
 final class ModificationsImplementation implements Capability
@@ -135,7 +135,7 @@ final class ModificationsImplementation implements Capability
 				$modifier->addComment(\sprintf('@param %s $%s', $docCommentType, $fieldName));
 			}
 
-			$property->addHook(PropertyHookType::Set)
+			$property->addHook(PropertyAccessMode::Set)
 				->setBody(
 					'?[?] = $value;',
 					[
