@@ -19,6 +19,10 @@ install.php85:
   extends: .install
   image: grifart/php8.5-with-all-modules-and-various-tools
 
+install.php86:
+  extends: .install
+  image: grifart/php8.6-with-all-modules-and-various-tools
+
 
 .test:
   stage: test
@@ -47,9 +51,16 @@ test.php85:
   services:
     - postgres:18-alpine
 
+test.php86:
+  extends: .test
+  image: grifart/php8.6-with-all-modules-and-various-tools
+  dependencies: [ install.php86 ]
+  services:
+    - postgres:19-alpine
+
 phpstan:
   stage: test
-  image: grifart/php8.5-with-all-modules-and-various-tools
+  image: grifart/php8.6-with-all-modules-and-various-tools
   interruptible: true
-  dependencies: [ install.php85 ]
+  dependencies: [ install.php86 ]
   script: composer run phpstan
