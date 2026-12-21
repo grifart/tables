@@ -314,6 +314,17 @@ There is also an `$table->insertAndGet()` variant of the method which returns th
 $article = $table->insertAndGet(/* ... */);
 ```
 
+#### Bulk insert
+
+You can use `$table->insertMany()` to insert multiple new records:
+
+```php
+$table->insertMany([
+    $table->new(id: \Ramsey\Uuid\Uuid::uuid4(), title: 'Title of published post', text: 'Post text', createdAt: \Brick\DateTime\Instant::now(), published: true),
+    $table->new(id: \Ramsey\Uuid\Uuid::uuid4(), title: 'Title of draft', text: 'Post text', createdAt: \Brick\DateTime\Instant::now(), published: false),
+]);
+```
+
 ### Update
 
 To update a record in the table, use the `$table->update()` method and provide an instance of the table's row or its primary key. You can then use named parameters to specify the values to update:
