@@ -47,7 +47,7 @@ final class DeprecatedModificationsSetterToPropertyRector extends AbstractRector
 		$propertyFetch = new Node\Expr\PropertyFetch($node->var, new Node\Identifier($propertyName));
 
 		$arg = $node->args[0];
-		if ($arg instanceof Node\VariadicPlaceholder) {
+		if ($arg instanceof Node\VariadicPlaceholder || $arg instanceof Node\ArgPlaceholder) {
 			return null;
 		}
 

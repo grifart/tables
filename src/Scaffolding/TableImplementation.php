@@ -476,7 +476,7 @@ final class TableImplementation implements Capability
 			$classType->addProperty($columnName)
 				->setType(Column::class)
 				->addComment(\sprintf('@var Column<self, %s>', $docCommentType))
-				->addHook(Code\PropertyHookType::Get)
+				->addHook(Code\PropertyAccessMode::Get)
 				->setBody('$this->columns[?]', [$columnName], short: true);
 
 			$columnsShape[] = \sprintf('%s: Column<self, %s>', $columnName, $docCommentType);
