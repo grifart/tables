@@ -376,6 +376,20 @@ There is also an `$table->upsertAndGet()` variant of the method which returns th
 $article = $table->upsertAndGet(/* ... */);
 ```
 
+### Insert or ignore
+
+There's also a method that allows you to insert a new record but do nothing if there is a primary key conflict (i.e. a row with given primary key already exists):
+
+```php
+$table->insertOrIgnore(
+    id: \Ramsey\Uuid\Uuid::uuid4(),
+    title: 'Title of the post',
+    text: 'Post text',
+    createdAt: \Brick\DateTime\Instant::now(),
+    published: true,
+);
+```
+
 ### Delete
 
 To delete a record, you use the `$table->delete()` method. need its primary key or row:

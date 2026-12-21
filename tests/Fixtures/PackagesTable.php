@@ -404,6 +404,20 @@ final class PackagesTable implements Table
 	}
 
 
+	/**
+	 * @param array{int, int, int} $version
+	 * @param Version[] $previousVersions
+	 */
+	public function insertOrIgnore(string $name, array $version, array $previousVersions): void
+	{
+		$modifications = PackageModifications::new();
+		$modifications->name = $name;
+		$modifications->version = $version;
+		$modifications->previousVersions = $previousVersions;
+		$this->tableManager->insertOrIgnore($this, $modifications);
+	}
+
+
 	public function delete(PackageRow|PackagePrimaryKey $rowOrKey): void
 	{
 		$primaryKey = $rowOrKey instanceof PackagePrimaryKey ? $rowOrKey : PackagePrimaryKey::fromRow($rowOrKey);

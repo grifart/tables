@@ -378,6 +378,16 @@ final class ConfigTable implements Table
 	}
 
 
+	public function insertOrIgnore(Uuid $id, string $key, string $value): void
+	{
+		$modifications = ConfigModifications::new();
+		$modifications->id = $id;
+		$modifications->key = $key;
+		$modifications->value = $value;
+		$this->tableManager->insertOrIgnore($this, $modifications);
+	}
+
+
 	public function delete(ConfigRow|ConfigPrimaryKey $rowOrKey): void
 	{
 		$primaryKey = $rowOrKey instanceof ConfigPrimaryKey ? $rowOrKey : ConfigPrimaryKey::fromRow($rowOrKey);

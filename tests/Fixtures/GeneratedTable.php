@@ -330,6 +330,14 @@ final class GeneratedTable implements Table
 	}
 
 
+	public function insertOrIgnore(int $direct): void
+	{
+		$modifications = GeneratedModifications::new();
+		$modifications->direct = $direct;
+		$this->tableManager->insertOrIgnore($this, $modifications);
+	}
+
+
 	public function delete(GeneratedRow|GeneratedPrimaryKey $rowOrKey): void
 	{
 		$primaryKey = $rowOrKey instanceof GeneratedPrimaryKey ? $rowOrKey : GeneratedPrimaryKey::fromRow($rowOrKey);
