@@ -260,6 +260,11 @@ final class SingleConnectionTableManager implements TableManager
 	 */
 	public function insertMany(Table $table, iterable $modifications): void
 	{
+		$count = \iterator_count($modifications);
+		if ($count === 0) {
+			return;
+		}
+
 		try {
 			$this->connection->query(
 				'INSERT INTO %n.%n', $table::getSchema(), $table::getTableName(),
@@ -275,7 +280,7 @@ final class SingleConnectionTableManager implements TableManager
 			throw new RowWithGivenPrimaryKeyAlreadyExists(previous: $e);
 		}
 
-		\assert($this->connection->getAffectedRows() === \iterator_count($modifications));
+		\assert($this->connection->getAffectedRows() === $count);
 	}
 
 	/**
