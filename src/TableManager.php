@@ -82,6 +82,14 @@ interface TableManager
 	/**
 	 * @template TableType of Table
 	 * @param TableType $table
+	 * @param iterable<Modifications<TableType>> $modifications
+	 * @throws RowWithGivenPrimaryKeyAlreadyExists
+	 */
+	public function insertMany(Table $table, iterable $modifications): void;
+
+	/**
+	 * @template TableType of Table
+	 * @param TableType $table
 	 * @param Modifications<TableType> $changes
 	 * @throws GivenSearchCriteriaHaveNotMatchedAnyRows if no rows matches given criteria
 	 */

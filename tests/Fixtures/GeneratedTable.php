@@ -267,6 +267,16 @@ final class GeneratedTable implements Table
 
 
 	/**
+	 * @param iterable<GeneratedModifications> $modifications
+	 * @throws RowWithGivenPrimaryKeyAlreadyExists
+	 */
+	public function insertMany(iterable $modifications): void
+	{
+		$this->tableManager->insertMany($this, $modifications);
+	}
+
+
+	/**
 	 * @throws GivenSearchCriteriaHaveNotMatchedAnyRows
 	 */
 	public function update(GeneratedRow|GeneratedPrimaryKey $rowOrKey, int|UnchangedValue $direct = Unchanged): void

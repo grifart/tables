@@ -255,6 +255,32 @@ final class SingleConnectionTableManager implements TableManager
 	/**
 	 * @template TableType of Table
 	 * @param TableType $table
+	 * @param iterable<Modifications<TableType>> $modifications
+	 * @throws RowWithGivenPrimaryKeyAlreadyExists
+	 */
+	public function insertMany(Table $table, iterable $modifications): void
+	{
+		try {
+			$this->connection->query(
+				'INSERT INTO %n.%n', $table::getSchema(), $table::getTableName(),
+				...map(
+					$modifications,
+					function (Modifications $modifications) use ($table) {
+						\assert($modifications->primaryKey === null);
+						return $this->mapModifications($table, $modifications);
+					},
+				),
+			);
+		} catch (UniqueConstraintViolationException $e) {
+			throw new RowWithGivenPrimaryKeyAlreadyExists(previous: $e);
+		}
+
+		\assert($this->connection->getAffectedRows() === \iterator_count($modifications));
+	}
+
+	/**
+	 * @template TableType of Table
+	 * @param TableType $table
 	 * @param Modifications<TableType> $changes
 	 * @throws GivenSearchCriteriaHaveNotMatchedAnyRows if no rows matches given criteria
 	 */

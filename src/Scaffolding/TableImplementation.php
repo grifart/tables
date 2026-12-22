@@ -253,6 +253,15 @@ final class TableImplementation implements Capability
 			->setReturnType($this->rowClass)
 			->addBody('$modifications = ?::new();', [new Code\Literal($namespace->simplifyName($this->modificationClass))]);
 
+		$classType->addMethod('insertMany')
+			->addComment(\sprintf('@param iterable<%s> $modifications', $namespace->simplifyName($this->modificationClass)))
+			->addComment('@throws RowWithGivenPrimaryKeyAlreadyExists')
+			->setReturnType('void')
+			->setParameters([
+				(new Code\Parameter('modifications'))->setType('iterable'),
+			])
+			->addBody('$this->tableManager->insertMany($this, $modifications);');
+
 		$updateMethod = $classType->addMethod('update')
 			->addComment('@throws GivenSearchCriteriaHaveNotMatchedAnyRows')
 			->setReturnType('void')

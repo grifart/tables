@@ -293,6 +293,16 @@ final class PackagesTable implements Table
 
 
 	/**
+	 * @param iterable<PackageModifications> $modifications
+	 * @throws RowWithGivenPrimaryKeyAlreadyExists
+	 */
+	public function insertMany(iterable $modifications): void
+	{
+		$this->tableManager->insertMany($this, $modifications);
+	}
+
+
+	/**
 	 * @throws GivenSearchCriteriaHaveNotMatchedAnyRows
 	 * @param array{int, int, int}|UnchangedValue $version
 	 * @param Version[]|UnchangedValue $previousVersions

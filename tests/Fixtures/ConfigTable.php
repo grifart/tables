@@ -281,6 +281,16 @@ final class ConfigTable implements Table
 
 
 	/**
+	 * @param iterable<ConfigModifications> $modifications
+	 * @throws RowWithGivenPrimaryKeyAlreadyExists
+	 */
+	public function insertMany(iterable $modifications): void
+	{
+		$this->tableManager->insertMany($this, $modifications);
+	}
+
+
+	/**
 	 * @throws GivenSearchCriteriaHaveNotMatchedAnyRows
 	 */
 	public function update(
